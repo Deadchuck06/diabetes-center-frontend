@@ -33,13 +33,12 @@ document.getElementById('appointmentForm').addEventListener('submit', function(e
     const message = document.getElementById('message').value;
 
     // <-- Updated URL to Render backend -->
-    fetch('https://doctor-backend.onrender.com/appointments', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ name, email, phone, service, message })
-    })
+    fetch('https://doctor-backend-jspl.onrender.com/appointments', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, phone, service, message })
+})
+
     .then(res => res.json())
     .then(data => {
         alert(`Thank you, ${name}! Your appointment has been submitted. We'll contact you soon.`);
