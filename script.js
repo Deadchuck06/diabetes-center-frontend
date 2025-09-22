@@ -32,24 +32,24 @@ document.getElementById('appointmentForm').addEventListener('submit', function(e
     const service = document.getElementById('service').value;
     const message = document.getElementById('message').value;
 
-   fetch('http://localhost:5000/appointments', {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ name, email, phone, service, message })
-})
-.then(res => res.json())
-.then(data => {
-    alert(`Thank you, ${name}! Your appointment has been submitted. We'll contact you soon.`);
-    document.getElementById('appointmentForm').reset();
-})
-.catch(err => {
-    console.error('Error submitting appointment:', err);
-    alert('Oops! Something went wrong. Please try again later.');
+    // <-- Updated URL to Render backend -->
+    fetch('https://doctor-backend.onrender.com/appointments', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, email, phone, service, message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(`Thank you, ${name}! Your appointment has been submitted. We'll contact you soon.`);
+        document.getElementById('appointmentForm').reset();
+    })
+    .catch(err => {
+        console.error('Error submitting appointment:', err);
+        alert('Oops! Something went wrong. Please try again later.');
+    });
 });
-});
-
 
 // Get Directions Button
 document.getElementById('getDirections').addEventListener('click', function(e) {
